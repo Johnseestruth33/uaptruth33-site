@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>UAPtruth33 — Case Files &amp; Episodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f2f3f1;
+    --surface:#ffffff;
+    --surface-2:#e9ebe7;
+    --ink:#161a1e;
+    --ink-2:#4a5158;
+    --line:#d3d7d1;
+    --teal:#0d5a56;
+    --teal-bright:#0d5a56;
+    --teal-soft:#dcebe9;
+    --red:#a93226;
+    --red-soft:#f6e3e0;
+    --amber:#8a6414;
+    --amber-soft:#f3ead2;
+    --shadow:0 1px 2px rgba(20,26,30,.06),0 8px 28px rgba(20,26,30,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1013;
+      --surface:#141a1f;
+      --surface-2:#1b232a;
+      --ink:#e9e7df;
+      --ink-2:#a7adb3;
+      --line:#2a333b;
+      --teal:#45b8ae;
+      --teal-bright:#5ec9bf;
+      --teal-soft:#173330;
+      --red:#e07a6d;
+      --red-soft:#3a2320;
+      --amber:#d9b45c;
+      --amber-soft:#332b16;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;line-height:1.15;margin:0}
+  a{color:var(--teal-bright)}
+  button,[role="button"],select,input{min-height:2.25rem}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- site nav ---------- */
+  .site-nav{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-nav .wrap{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .wordmark{font-family:"Spectral",Georgia,serif;font-weight:700;font-size:1.3rem;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+  .wordmark span{color:var(--teal-bright)}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .nav-links a{
+    color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;
+    padding:8px 12px;border-radius:8px;min-height:2.25rem;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{background:var(--surface-2)}
+  .nav-cta{background:var(--teal)!important;color:#fff!important}
+  @media (prefers-color-scheme: dark){.nav-cta{background:var(--teal-soft)!important;color:var(--teal-bright)!important}}
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 8px}
+  .hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:36px;align-items:center}
+  @media (max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:700}
+  .hero h1 em{font-style:italic;color:var(--teal-bright)}
+  .hero p.lede{font-size:1.13rem;color:var(--ink-2);max-width:56ch;margin:18px 0 0}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:2.75rem;padding:10px 20px;
+    border-radius:10px;font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-primary{background:var(--teal-soft);color:var(--teal-bright);border-color:var(--teal)}}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--teal)}
+  .hero-art{display:flex;justify-content:center}
+  .hero-art svg{width:100%;max-width:340px;height:auto}
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:40px 0 6px;
+  }
+  @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--surface);padding:16px 18px}
+  .stat b{display:block;font-family:"Spectral",Georgia,serif;font-size:1.55rem;font-weight:700}
+  .stat span{font-size:.82rem;color:var(--ink-2)}
+  .stats-note{font-size:.8rem;color:var(--ink-2);margin:8px 2px 0}
+
+  /* ---------- sections ---------- */
+  section{padding:44px 0 8px}
+  #cases,#episodes,#about,#support,#dossier-slot,#top{scroll-margin-top:76px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:700}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);min-width:60px}
+  .sec-sub{color:var(--ink-2);max-width:68ch;margin:6px 0 22px}
+
+  /* ---------- featured ---------- */
+  .feat{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+  @media (max-width:820px){.feat{grid-template-columns:1fr}}
+  .feat-main,.feat-side{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .feat-main{padding:28px}
+  .feat-side{display:flex;flex-direction:column}
+  .feat-side article{padding:20px 22px}
+  .feat-side article+article{border-top:1px solid var(--line)}
+  .tag{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;
+  }
+  .tag-teal{background:var(--teal-soft);color:var(--teal-bright)}
+  .tag-red{background:var(--red-soft);color:var(--red)}
+  .tag-amber{background:var(--amber-soft);color:var(--amber)}
+  .feat-main h3{font-size:1.7rem;margin:12px 0 8px}
+  .feat-side h3{font-size:1.15rem;margin:8px 0 6px}
+  .feat p{color:var(--ink-2);margin:0 0 14px}
+  .text-link{font-weight:700;text-decoration:none}
+  .text-link:hover{text-decoration:underline}
+
+  /* ---------- case explorer ---------- */
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .controls input[type="search"]{
+    flex:1 1 240px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit;
+  }
+  .controls select{
+    padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font-size:.95rem;font-family:inherit;
+  }
+  .case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+  .case-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;
+    cursor:pointer;box-shadow:var(--shadow);text-align:left;font-family:inherit;color:var(--ink);
+    display:flex;flex-direction:column;gap:8px;width:100%;
+  }
+  .case-card:hover{border-color:var(--teal)}
+  .case-card .file-no{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--ink-2);letter-spacing:.05em}
+  .case-card h3{font-size:1.22rem}
+  .case-card p{margin:0;color:var(--ink-2);font-size:.92rem;flex:1}
+  .case-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .chip{font-size:.76rem;font-weight:600;background:var(--surface-2);border-radius:999px;padding:3px 9px;color:var(--ink-2)}
+  .status{font-size:.76rem;font-weight:700;border-radius:999px;padding:3px 9px}
+  .status-covered{background:var(--teal-soft);color:var(--teal-bright)}
+  .status-progress{background:var(--amber-soft);color:var(--amber)}
+  .status-open{background:var(--surface-2);color:var(--ink-2)}
+  .empty-note{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--ink-2)}
+
+  /* ---------- dossier ---------- */
+  .dossier{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:30px;margin-bottom:10px}
+  .dossier[hidden]{display:none}
+  .back-btn{background:none;border:none;color:var(--teal-bright);font-weight:700;font-size:.95rem;cursor:pointer;padding:8px 4px;font-family:inherit}
+  .dossier h3{font-size:clamp(1.5rem,3.6vw,2.1rem);margin:8px 0 4px}
+  .dossier .where{color:var(--ink-2);margin:0 0 18px}
+  .dossier-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:18px}
+  @media (max-width:900px){.dossier-grid{grid-template-columns:1fr}}
+  .dcol{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+  .dcol h4{margin:0 0 10px;font-size:.95rem;font-family:"Public Sans",sans-serif;font-weight:700;display:flex;align-items:center;gap:8px}
+  .dcol ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:.93rem}
+  .dcol li{margin-bottom:8px}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .dot-doc{background:var(--teal-bright)} .dot-claim{background:var(--amber)} .dot-off{background:var(--red)}
+  .dossier .angle{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .dossier .angle h4{margin:0 0 6px;font-size:.95rem}
+  .dossier .angle p{margin:0;color:var(--ink-2)}
+  .sources{margin-top:16px;font-size:.88rem;color:var(--ink-2)}
+  .sources b{color:var(--ink)}
+  .watch-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+  /* ---------- episodes ---------- */
+  .ep-list{display:flex;flex-direction:column;gap:14px}
+  .ep{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+    padding:20px 22px;display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;
+  }
+  @media (max-width:700px){.ep{grid-template-columns:1fr}}
+  .ep .date{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--ink-2)}
+  .ep h3{font-size:1.18rem;margin-bottom:4px}
+  .ep p{margin:0;color:var(--ink-2);font-size:.93rem}
+  .ep-links{display:flex;flex-direction:column;gap:8px}
+  @media (max-width:700px){.ep-links{flex-direction:row;flex-wrap:wrap}}
+  .ep-links a{font-weight:700;font-size:.88rem;text-decoration:none;white-space:nowrap}
+  .ep-links a:hover{text-decoration:underline}
+
+  /* ---------- method / about ---------- */
+  .method{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:820px){.method{grid-template-columns:1fr}}
+  .method div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+  .method h3{font-size:1.12rem;margin-bottom:8px}
+  .method p{margin:0;color:var(--ink-2);font-size:.94rem}
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .about-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .about-card p{color:var(--ink-2)}
+  .about-card p:first-of-type{margin-top:10px}
+  .platform-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .platform-list li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px;font-size:.94rem}
+  .platform-list span{color:var(--ink-2)}
+
+  /* ---------- support ---------- */
+  .support{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;
+  }
+  @media (max-width:820px){.support{grid-template-columns:1fr}}
+  .support h3{font-size:1.5rem;margin-bottom:8px}
+  .support p{color:var(--ink-2)}
+  .tier{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg)}
+  .tier .price{font-family:"Spectral",Georgia,serif;font-size:2rem;font-weight:700}
+  .tier ul{margin:12px 0 18px;padding-left:18px;color:var(--ink-2);font-size:.93rem}
+  .tier li{margin-bottom:6px}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-2);font-size:.88rem}
+  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+  footer a{color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="wordmark" href="#top">UAPtruth<span>33</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="#cases">Case Files</a>
+      <a href="#episodes">Episodes</a>
+      <a href="#about">About</a>
+      <a href="#support" class="nav-cta">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>People and the phenomenon <em>make it personal.</em></h1>
+          <p class="lede">UAPtruth33 is a document-led investigation channel hosted by John Phillips. Every case here is filed the same way the episodes are built: what the record shows, what witnesses claim, and what officials said — kept separate, sourced, and left for you to connect.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cases">Browse the case files</a>
+            <a class="btn btn-ghost" href="https://www.youtube.com/@johnseestruth33" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 340 340" role="img" aria-label="">
+            <circle cx="170" cy="170" r="158" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+            <circle cx="170" cy="170" r="118" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+            <circle cx="170" cy="170" r="78" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+            <circle cx="170" cy="170" r="38" fill="none" stroke="var(--teal)" stroke-width="1.5" opacity=".65"/>
+            <line x1="170" y1="170" x2="292" y2="62" stroke="var(--teal)" stroke-width="2" opacity=".8"/>
+            <circle cx="238" cy="112" r="6" fill="var(--red)"/>
+            <circle cx="120" cy="216" r="5" fill="var(--teal)"/>
+            <circle cx="206" cy="238" r="4" fill="var(--amber)"/>
+            <circle cx="170" cy="170" r="4" fill="var(--ink)"/>
+            <text x="246" y="104" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)">UNKNOWN</text>
+            <text x="86" y="248" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)">TRACK 02</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stats" role="list" aria-label="Channel figures">
+        <div class="stat" role="listitem"><b>1,490</b><span>Subscribers</span></div>
+        <div class="stat" role="listitem"><b>489</b><span>Videos published</span></div>
+        <div class="stat" role="listitem"><b>134,146</b><span>Total views</span></div>
+        <div class="stat" role="listitem"><b>3,724 / 4,000</b><span>Watch-hours toward monetization</span></div>
+      </div>
+      <p class="stats-note">Channel figures via vidIQ, December 23, 2026. Watch-hours are long-form only, Shorts excluded.</p>
+    </div>
+  </div>
+
+  <!-- ================= FEATURED ================= -->
+  <section aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="feat-h">Featured investigations</h2><div class="rule"></div></div>
+      <p class="sec-sub">Named people, documented records, unresolved endings. The cases the channel is known for — and the one now in production.</p>
+      <div class="feat">
+        <article class="feat-main">
+          <span class="tag tag-amber">In production · Investigators Who Got Too Close, Ep. 1</span>
+          <h3>Every Prediction Landed Beside the Target: John Keel at Point Pleasant</h3>
+          <p>John Keel arrived in Point Pleasant, West Virginia in 1966 to investigate the Mothman reports — and stayed as the phone calls, the predictions, and the strangeness started pointing back at him. The first episode of a new series on the investigators the phenomenon seemed to notice.</p>
+          <a class="text-link" href="#cases" data-open-case="keel">Open the Keel file →</a>
+        </article>
+        <div class="feat-side">
+          <article>
+            <span class="tag tag-teal">Most watched</span>
+            <h3>Amy Eskridge — the researcher Huntsville lost</h3>
+            <p>The channel's defining deep dive: a named researcher, a record that stops short, and questions that were never answered. 9,381 views and counting.</p>
+            <a class="text-link" href="#cases" data-open-case="eskridge">Open the Eskridge file →</a>
+          </article>
+          <article>
+            <span class="tag tag-teal">Latest episode</span>
+            <h3>Three Pilots Chased UFOs. None of Them Came Back.</h3>
+            <p>Valentich, Mantell, Kinross — three pilots, three decades, three intercepts that ended in silence. Premiered December 21, 2026.</p>
+            <a class="text-link" href="#episodes">See the episode →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASE FILES ================= -->
+  <section id="cases" aria-labelledby="cases-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="cases-h">Case files</h2><div class="rule"></div></div>
+      <p class="sec-sub">The public archive. Each file keeps three things apart that most sites blend together: <strong>Documented</strong> (the official record), <strong>Claimed</strong> (witness accounts, attributed), and the <strong>Official explanation</strong> — with the pushback stated plainly. Search by name, place, or keyword.</p>
+
+      <div class="controls">
+        <input type="search" id="q" placeholder="Search cases — try “pilot”, “Brazil”, “radar”…" aria-label="Search case files" />
+        <select id="f-decade" aria-label="Filter by decade">
+          <option value="">All decades</option>
+          <option>1940s</option><option>1950s</option><option>1960s</option><option>1970s</option>
+          <option>1980s</option><option>1990s</option><option>2000s</option><option>2020s</option>
+        </select>
+        <select id="f-type" aria-label="Filter by type">
+          <option value="">All types</option>
+          <option>Pilot encounter</option><option>Radar-visual</option><option>Mass sighting</option>
+          <option>Military encounter</option><option>Person file</option><option>Investigation</option>
+        </select>
+        <select id="f-status" aria-label="Filter by coverage">
+          <option value="">Any coverage</option>
+          <option value="covered">Covered on the channel</option>
+          <option value="progress">In production</option>
+          <option value="open">Not yet covered</option>
+        </select>
+      </div>
+
+      <div id="dossier-slot"></div>
+      <div class="case-grid" id="case-grid"></div>
+      <div class="empty-note" id="empty-note" hidden>No case matches that search yet. The archive grows case by case — checked, not scraped.</div>
+    </div>
+  </section>
+
+  <!-- ================= EPISODES ================= -->
+  <section id="episodes" aria-labelledby="ep-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="ep-h">Episodes</h2><div class="rule"></div></div>
+      <p class="sec-sub">Every episode gets a case file, and every case file links back to its episode. Watch on YouTube or Rumble, or listen on Spotify — search “UAPtruth33” in the app.</p>
+      <div class="ep-list" id="ep-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT / METHOD ================= -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="about-h">How this channel works</h2><div class="rule"></div></div>
+      <p class="sec-sub">Substance over flash. The patterns matter — the channel presents the pattern and lets viewers make the connections.</p>
+      <div class="method">
+        <div>
+          <h3>Documented first</h3>
+          <p>Official files, radar records, transcripts, and releases lead every story. If it isn't in a record or attributed to a named source, it doesn't get stated as fact.</p>
+        </div>
+        <div>
+          <h3>Claimed, labeled as claimed</h3>
+          <p>Witness accounts are the heart of these cases — and they're presented as testimony, with names attached, never quietly merged into the documented record.</p>
+        </div>
+        <div>
+          <h3>The official answer gets its say</h3>
+          <p>Every file states the official explanation and where the pushback is strong or weak. A claim that outruns the record gets flagged — including ours.</p>
+        </div>
+      </div>
+
+      <div class="about-grid" style="margin-top:20px">
+        <div class="about-card">
+          <h3>About John Phillips</h3>
+          <p>John Phillips hosts UAPtruth33 from Washington, Pennsylvania — deep dives into UFO/UAP history, official releases, footage, and the people who got close to the phenomenon. The channel mixes scripted, document-led history with footage analysis and unresolved-case investigations.</p>
+          <p>His rule for the work: name the people, show the documents, state the stakes — and let the audience decide what the pattern means.</p>
+        </div>
+        <div class="about-card">
+          <h3>Find UAPtruth33 everywhere</h3>
+          <ul class="platform-list">
+            <li><a href="https://www.youtube.com/@johnseestruth33" target="_blank" rel="noopener">YouTube</a><span>@johnseestruth33 — the main channel</span></li>
+            <li><a href="https://rumble.com/user/Johnseestruth33" target="_blank" rel="noopener">Rumble</a><span>Full episodes, mirrored</span></li>
+            <li><strong>Spotify</strong><span>UAPtruth33 podcast — search the name</span></li>
+            <li><strong>X · TikTok · Instagram · Facebook</strong><span>@johnseestruth33</span></li>
+            <li><a href="https://www.patreon.com/c/Johnseestruth33" target="_blank" rel="noopener">Patreon</a><span>Member extras, $5/month</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SUPPORT ================= -->
+  <section id="support" aria-labelledby="sup-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="sup-h">Support the work</h2><div class="rule"></div></div>
+      <div class="support">
+        <div>
+          <h3>The files go deeper for members</h3>
+          <p>The public case files on this site are the summary. Members on Patreon get what sits underneath them: exclusive videos and footage not posted to YouTube or Rumble, ad-free episodes, behind-the-scenes and work-in-progress updates, and early access when a new investigation is coming together.</p>
+          <p>21+ member posts are already up, starting with the Amy Eskridge research. One tier, no tiers-within-tiers — the channel stays free for everyone; membership just opens the filing cabinet.</p>
+        </div>
+        <div class="tier">
+          <span class="tag tag-teal">Patreon · Single tier</span>
+          <div class="price" style="margin-top:10px">$5<span style="font-size:1rem;font-family:'Public Sans',sans-serif;font-weight:600">/month</span></div>
+          <ul>
+            <li>Exclusive videos &amp; footage not on YouTube or Rumble</li>
+            <li>Ad-free episodes</li>
+            <li>Behind-the-scenes &amp; work-in-progress updates</li>
+            <li>Early access</li>
+            <li>7-day free trial available</li>
+          </ul>
+          <a class="btn btn-primary" href="https://www.patreon.com/c/Johnseestruth33" target="_blank" rel="noopener" style="width:100%;justify-content:center">Join on Patreon</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>UAPtruth33 · Washington, Pennsylvania · Document-led UAP investigations</span>
+    <span>
+      <a href="https://www.youtube.com/@johnseestruth33" target="_blank" rel="noopener">YouTube</a> ·
+      <a href="https://rumble.com/user/Johnseestruth33" target="_blank" rel="noopener">Rumble</a> ·
+      <a href="https://www.patreon.com/c/Johnseestruth33" target="_blank" rel="noopener">Patreon</a>
+    </span>
+  </div>
+  <div class="wrap" style="margin-top:8px"><span>Case summaries are drawn from the public historical record; claims are attributed in each file.</span></div>
+</footer>
+
+<script>
+var CASES = [
+  {
+    id:"eskridge", fileNo:"FILE 001 · PERSON FILE", name:"Amy Eskridge", year:2022, decade:"2020s",
+    date:"Died June 2022", place:"Huntsville, Alabama, USA", type:"Person file", status:"covered",
+    episode:"Amy Eskridge deep dive (April 2026) + November follow-up",
+    summary:"A Huntsville researcher working on advanced propulsion and anti-gravity concepts, whose death in 2022 left a record that stops short — and questions her colleagues and family still raise.",
+    documented:[
+      "Eskridge co-founded the Institute for Exotic Science in Huntsville and presented on advanced propulsion concepts.",
+      "Her death in June 2022 was publicly reported; the channel's episodes work from the documents and statements on record."
+    ],
+    claimed:[
+      "People around Eskridge have described her saying she felt watched and feared for her safety before her death (attributed in the episodes to those who knew her).",
+      "Supporters claim her propulsion work drew attention from parties who wanted it stopped — a claim, not a documented finding."
+    ],
+    official:"Her death was not officially attributed to foul play.",
+    pushback:"No official finding connects her death to her research. The channel's position: the documented record is thin, the unanswered questions are real, and neither fact licenses inventing the rest.",
+    sources:"Channel research files; Institute for Exotic Science materials; statements covered in the episodes.",
+    angle:"The template case for this channel: a named person, real work, an unresolved ending. Eskridge is UAPtruth33's most-watched investigation for a reason."
+  },
+  {
+    id:"keel", fileNo:"FILE 002 · INVESTIGATION", name:"John Keel at Point Pleasant", year:1966, decade:"1960s",
+    date:"1966–1967", place:"Point Pleasant, West Virginia, USA", type:"Investigation", status:"progress",
+    episode:"Investigators Who Got Too Close — Ep. 1 (in production)",
+    summary:"Journalist John Keel came to Point Pleasant to investigate the Mothman sightings and spent over a year inside a wave of high strangeness — strange phone calls, visitors, and predictions that kept landing beside the target.",
+    documented:[
+      "Keel's investigation and correspondence from the period are preserved in his published work, including The Mothman Prophecies (1975).",
+      "The Silver Bridge collapse of December 15, 1967, which killed 46 people, is a matter of public record and closed the Point Pleasant wave."
+    ],
+    claimed:[
+      "Keel reported receiving phone calls from strange voices making predictions — some of which he said came close to real events, offset in place or time.",
+      "Witnesses across the Ohio Valley reported the winged figure dubbed 'Mothman' through 1966–67."
+    ],
+    official:"The bridge collapse was officially attributed to a structural failure — a fractured eyebar in the suspension chain.",
+    pushback:"No official body has ever connected the collapse to the sightings. Keel himself resisted simple explanations; the episode presents his record and lets the pattern speak.",
+    sources:"Keel, The Mothman Prophecies (1975) and The Complete Guide to Mysterious Beings; contemporary Point Pleasant reporting.",
+    angle:"Keel is where 'ultraterrestrial' thinking entered the field — the idea that the phenomenon has always been here, wearing the masks of each era."
+  },
+  {
+    id:"brazil1986", fileNo:"FILE 003 · RADAR-VISUAL", name:"Brazil 1986 — The Official Night of UFOs", year:1986, decade:"1980s",
+    date:"May 19, 1986", place:"São José dos Campos & Rio de Janeiro, Brazil", type:"Radar-visual", status:"covered",
+    episode:"Brazil 1986 episode (December 18, 2026)",
+    summary:"Over one night, Brazilian Air Force jets were scrambled after radar tracked multiple unidentified objects over southeastern Brazil — and the Minister of Aeronautics held a press conference about it, with pilots beside him.",
+    documented:[
+      "Brazilian Air Force radar tracked numerous objects; F-5 and Mirage jets were scrambled from Santa Cruz and Anápolis air bases.",
+      "The Minister of Aeronautics, Octávio Moreira Lima, held a public press conference with pilots and controllers — an almost unheard-of level of official openness.",
+      "Brazil's government later released its COMDABRA/COMDA file on the night under its declassification program."
+    ],
+    claimed:[
+      "Pilots described objects that accelerated, stopped, and maneuvered beyond their jets' performance, at times appearing to 'play' with the interceptors.",
+      "Controllers reported objects moving at extreme speeds and changing direction instantly."
+    ],
+    official:"Brazil's Air Force acknowledged the events and the intercepts but offered no identification of the objects.",
+    pushback:"Skeptics have proposed misidentified stars, radar artifacts, and a possible training exercise — none of which the Air Force itself adopted as an explanation.",
+    sources:"Brazilian Air Force / COMDA released file; 1986 press conference record; contemporary Brazilian press.",
+    angle:"The rare case where a government said 'we chased something and we don't know what it was' — on camera. Covered on the channel December 18, 2026."
+  },
+  {
+    id:"valentich", fileNo:"FILE 004 · PILOT ENCOUNTER", name:"Frederick Valentich", year:1978, decade:"1970s",
+    date:"October 21, 1978", place:"Bass Strait, Australia", type:"Pilot encounter", status:"covered",
+    episode:"Three Pilots Chased UFOs. None of Them Came Back. (December 21, 2026)",
+    summary:"A 20-year-old pilot on a training flight over Bass Strait radioed Melbourne that a large object was orbiting him — 'it's not an aircraft' — then a metallic scraping sound, then silence. Neither Valentich nor his Cessna was ever found.",
+    documented:[
+      "The air traffic control transcript of Valentich's final transmissions is a matter of public record, released by Australia's Department of Transport.",
+      "His Cessna 182L VH-DSJ disappeared; an extensive search found no wreckage."
+    ],
+    claimed:[
+      "Valentich described four bright lights, a long shape, and a green light, and said the object was 'playing some sort of game' with him.",
+      "Some witnesses on the coast reported lights in the sky that evening; a much-debated photograph from Cape Otway is often attached to the case."
+    ],
+    official:"Australia's Department of Transport could not determine the cause of the disappearance.",
+    pushback:"Proposed explanations include disorientation and a deliberate staged disappearance — but no wreckage, body, or evidence of staging has ever been produced.",
+    sources:"Department of Transport (Australia) incident file and transcript; contemporary press.",
+    angle:"A name, a voice on tape, and an ending nobody can close. Valentich is the human center of the three-pilot episode."
+  },
+  {
+    id:"mantell", fileNo:"FILE 005 · PILOT ENCOUNTER", name:"Thomas Mantell", year:1948, decade:"1940s",
+    date:"January 7, 1948", place:"Franklin, Kentucky, USA", type:"Pilot encounter", status:"covered",
+    episode:"Three Pilots Chased UFOs. None of Them Came Back. (December 21, 2026)",
+    summary:"Kentucky Air National Guard Captain Thomas Mantell led a flight of P-51s toward a large object seen over Godman Field — climbed past 20,000 feet without oxygen, and crashed. The first famous fatality of the modern UFO era.",
+    documented:[
+      "The object was observed from the Godman Field tower and by state police and civilians across the area; Mantell's radio transmissions are in the Project Sign record.",
+      "Mantell's P-51 crashed near Franklin, Kentucky; he died of his injuries."
+    ],
+    claimed:[
+      "Tower personnel described a huge metallic object; Mantell radioed that it looked 'metallic and of tremendous size.'",
+      "Later retellings added claims about the condition of the wreckage and body that go beyond the official record — flagged as such on the channel."
+    ],
+    official:"Project Sign first suggested Venus; the case was later associated with a then-secret Navy Skyhook balloon.",
+    pushback:"Whether a Skyhook was aloft in position that day, and whether it matches what the tower watched for hours, remains disputed by researchers on both sides.",
+    sources:"Project Sign / Project Blue Book case file; USAF records; contemporary Kentucky press.",
+    angle:"1948 set the pattern the next decades repeated: a pilot sent up, an object that wouldn't resolve, and an explanation that arrived later and never quite fit."
+  },
+  {
+    id:"kinross", fileNo:"FILE 006 · PILOT ENCOUNTER", name:"Kinross — Moncla & Wilson", year:1953, decade:"1950s",
+    date:"November 23, 1953", place:"Lake Superior, USA / Canada", type:"Pilot encounter", status:"covered",
+    episode:"Three Pilots Chased UFOs. None of Them Came Back. (December 21, 2026)",
+    summary:"An F-89 Scorpion from Kinross AFB, piloted by Lt. Felix Moncla Jr. with radar operator Lt. Robert Wilson, was vectored onto an unknown over Lake Superior. On radar, the two blips merged — and the jet was never seen again.",
+    documented:[
+      "Ground radar tracked the intercept and the merge of the F-89's blip with the unknown target; the event is in the USAF record.",
+      "No wreckage or remains were recovered despite a search of the lake."
+    ],
+    claimed:[
+      "A 2006 claim that divers had found the F-89 beside a metallic object on the lakebed circulated widely — the 'Great Lakes Dive Company' story later collapsed and is treated as a hoax."
+    ],
+    official:"The USAF initially reported the target was identified as a Royal Canadian Air Force C-47; Canada denied any aircraft was lost or involved in a collision.",
+    pushback:"The identification has never been reconciled with the Canadian denial, and the merged-blip radar record remains unexplained in the public file.",
+    sources:"USAF / Project Blue Book records; RCAF statements; channel research packet for the three-pilot episode.",
+    angle:"Two men, one radar screen, one blip becoming one. Kinross is the coldest ending of the three-pilot cases."
+  },
+  {
+    id:"tehran", fileNo:"FILE 007 · MILITARY ENCOUNTER", name:"Tehran Incident", year:1976, decade:"1970s",
+    date:"September 19, 1976", place:"Tehran, Iran", type:"Military encounter", status:"open",
+    episode:"",
+    summary:"Two Imperial Iranian Air Force F-4 Phantoms were sent after a brilliant object over Tehran. Both jets lost instruments and communications as they closed in — and regained them when they turned away.",
+    documented:[
+      "A U.S. Defense Intelligence Agency report on the incident was declassified and released; it describes the instrument failures and multiple witnesses, including an airliner crew.",
+      "Ground witnesses across Tehran reported the object; the Mehrabad tower watched it as well."
+    ],
+    claimed:[
+      "The second pilot reported a smaller object emerge from the main one and approach his jet at speed before returning.",
+      "Pilots described the object flashing intense, multicolored lights."
+    ],
+    official:"No definitive official identification was issued; the DIA report records the event without resolving it.",
+    pushback:"Astronomical and conventional explanations have been proposed, but none accounts for the reported instrument effects recorded in the DIA document.",
+    sources:"DIA declassified report (1976); USAF intelligence summaries.",
+    angle:"One of the strongest documents in the entire field — a U.S. intelligence report that reads like the thing it can't explain."
+  },
+  {
+    id:"colares", fileNo:"FILE 008 · MASS SIGHTING", name:"Colares — Operação Prato", year:1977, decade:"1970s",
+    date:"1977", place:"Colares Island, Pará, Brazil", type:"Mass sighting", status:"open",
+    episode:"",
+    summary:"Residents of Colares reported lights that burned and punctured skin. The Brazilian Air Force sent a team under Captain Uyrangê Hollanda to investigate — Operação Prato — and photographed the objects for months.",
+    documented:[
+      "The Brazilian Air Force ran a formal investigation (Operação Prato) and produced reports, photographs, and film; files were released by Brazil beginning in 2009.",
+      "A local physician, Dr. Wellaide Cecim, treated residents for burns and puncture-like marks and documented the cases."
+    ],
+    claimed:[
+      "Residents called the lights 'chupa-chupa' ('sucker-sucker'), claiming beams drew blood and left marks; some deaths were locally attributed to the phenomenon.",
+      "Captain Hollanda said publicly, in a 1997 interview shortly before his death, that the objects were real and intelligently controlled."
+    ],
+    official:"The Air Force ended the operation in 1978 without a public conclusion; the released files contain no official identification.",
+    pushback:"The medical claims rest largely on one physician's records and local testimony; the photographs show lights whose nature the files themselves do not settle.",
+    sources:"Brazilian Air Force Operação Prato files (released 2009+); Hollanda 1997 interview; Dr. Cecim's records.",
+    angle:"A case where the military's own investigation is the strongest evidence — and where the lead investigator spent his last interview saying so."
+  },
+  {
+    id:"rendlesham", fileNo:"FILE 009 · MILITARY ENCOUNTER", name:"Rendlesham Forest", year:1980, decade:"1980s",
+    date:"December 26–28, 1980", place:"RAF Woodbridge, Suffolk, UK", type:"Military encounter", status:"open",
+    episode:"",
+    summary:"Over three nights, U.S. Air Force personnel at RAF Woodbridge reported a landed craft, strange lights, and radiation readings in Rendlesham Forest — Britain's best-documented military UFO case.",
+    documented:[
+      "Deputy base commander Lt. Col. Charles Halt's memo to the UK Ministry of Defence and his audio tape, recorded during the second night's investigation, are public documents.",
+      "The MoD released its Rendlesham file; radiation readings at the reported landing site were recorded by the team on the night."
+    ],
+    claimed:[
+      "Sgt. Jim Penniston claimed he touched a landed craft and copied symbols from its surface; airman John Burroughs reported time and perception anomalies.",
+      "Personnel reported beams of light directed at the ground near the weapons storage area."
+    ],
+    official:"The UK MoD concluded the events posed no threat to national security and did not investigate further.",
+    pushback:"The Orford Ness lighthouse and star misidentifications explain some lights, skeptics argue — but not, witnesses maintain, the close-range encounters Halt's tape describes in real time.",
+    sources:"Halt memo and tape; UK MoD released file; witness statements.",
+    angle:"The documents argue with each other in public — a memo, a tape, and a ministry that closed the file without closing the questions."
+  },
+  {
+    id:"phoenix", fileNo:"FILE 010 · MASS SIGHTING", name:"Phoenix Lights", year:1997, decade:"1990s",
+    date:"March 13, 1997", place:"Phoenix, Arizona, USA", type:"Mass sighting", status:"open",
+    episode:"",
+    summary:"Thousands of Arizonans watched a vast V-shaped formation pass silently over the state, followed later that night by a row of lights over Phoenix that was filmed — and argued about ever since.",
+    documented:[
+      "Reports came in across Arizona over several hours; video of the 10 p.m. lights over Phoenix was broadcast nationally.",
+      "Governor Fife Symington initially joked about the sightings at a press conference — and years later said he had seen the craft himself and considered it otherworldly."
+    ],
+    claimed:[
+      "Witnesses to the earlier event described a single enormous, silent, solid craft — some said a mile wide — that blocked out the stars as it passed.",
+      "Some witnesses maintain the filmed lights behaved unlike flares, appearing in formation and vanishing in sequence."
+    ],
+    official:"The U.S. Air Force attributed the filmed lights to illumination flares dropped during a training exercise from Luke AFB.",
+    pushback:"The flare explanation addresses the 10 p.m. video; witnesses of the earlier V-formation event say it does not describe what they saw, and no official account of that object was issued.",
+    sources:"Contemporary reporting and witness records; USAF statements; Symington's later public statements.",
+    angle:"Two events in one night, one explanation stretched across both — Phoenix is the cleanest example of why this archive separates the record into parts."
+  },
+  {
+    id:"tictac", fileNo:"FILE 011 · MILITARY ENCOUNTER", name:"Tic Tac — USS Nimitz", year:2004, decade:"2000s",
+    date:"November 14, 2004", place:"Pacific Ocean, off San Diego, USA", type:"Radar-visual", status:"open",
+    episode:"",
+    summary:"During work-ups off San Diego, the USS Princeton tracked objects dropping from 80,000 feet for days. Commander David Fravor was vectored to one — a white, wingless 'Tic Tac' that mirrored his jet, then vanished and reappeared at his rendezvous point.",
+    documented:[
+      "The Pentagon confirmed in 2020 that the Navy's UAP videos, including the 2004 FLIR1 footage, are authentic and the objects remain unidentified.",
+      "Radar operators aboard USS Princeton documented days of anomalous tracks before the intercept."
+    ],
+    claimed:[
+      "Fravor and Lt. Cmdr. Alex Dietrich describe a close visual encounter with an object maneuvering without visible propulsion or control surfaces.",
+      "Aircrew reported the object reappearing at their CAP point — a location it should not have known."
+    ],
+    official:"The Department of Defense classifies the object as an unidentified aerial phenomenon; no identification has been issued.",
+    pushback:"Analysts have proposed distant aircraft, sensor artifacts, and misread distances for parts of the footage; Fravor's close-range visual account remains the disputed core.",
+    sources:"DoD 2020 video confirmations; Fravor's congressional testimony (July 26, 2023); USS Princeton crew accounts.",
+    angle:"The modern era's anchor case: named pilots, sensor data, and a Pentagon that says 'unidentified' on the record."
+  },
+  {
+    id:"roswell", fileNo:"FILE 012 · INVESTIGATION", name:"Roswell", year:1947, decade:"1940s",
+    date:"July 1947", place:"Roswell, New Mexico, USA", type:"Investigation", status:"open",
+    episode:"",
+    summary:"The case that started the modern era: debris recovered from a ranch near Roswell, a famous 'flying disc' press release, a same-week retraction — and seventy-plus years of argument over what actually came down.",
+    documented:[
+      "On July 8, 1947, Roswell Army Air Field issued a press release stating it had recovered a 'flying disc'; the Army retracted it within hours as a weather balloon.",
+      "The U.S. Air Force's 1994 report attributed the debris to a Project Mogul balloon train; its 1997 follow-up attributed 'body' reports to anthropomorphic test dummies dropped years later."
+    ],
+    claimed:[
+      "Rancher W.W. 'Mac' Brazel and later witnesses described debris with unusual properties — foil-like material that returned to shape, and symbols on beams.",
+      "Mortician Glenn Dennis and others later claimed bodies were handled at the base hospital — accounts that surfaced decades after the event."
+    ],
+    official:"The Air Force position: a Mogul balloon, full stop — and the dummy explanation for body reports.",
+    pushback:"Critics note the dummy drops cited began in the 1950s, years after 1947; defenders of the official account reply that witness memory compresses time. The documentary gap is the case.",
+    sources:"1947 press coverage and RAAF release; USAF Roswell reports (1994, 1997).",
+    angle:"Roswell matters less for what can be proven than for the pattern it set: announcement, retraction, and a paper trail that never quite closes."
+  }
+];
+
+var EPISODES = [
+  { date:"DEC 21, 2026", title:"Three Pilots Chased UFOs. None of Them Came Back.", meta:"25 minutes · Valentich · Mantell · Kinross", note:"Three pilots, three decades, three intercepts that ended in silence — the channel's three-pilot investigation, premiered December 21, 2026.", caseId:"valentich" },
+  { date:"DEC 18, 2026", title:"The Official Night of UFOs — Brazil, May 19, 1986", meta:"Brazil 1986 · Radar-visual · Air Force press conference", note:"The night Brazil's Air Force chased objects over two states — and then held a press conference about it, pilots included.", caseId:"brazil1986" },
+  { date:"NOV 2026", title:"Amy Eskridge — the follow-up", meta:"Eskridge · Rogan connection · 4,017 views", note:"The November follow-up to the channel's Eskridge investigation, as the story reached a far bigger audience.", caseId:"eskridge" },
+  { date:"APR 2026", title:"Amy Eskridge — the deep dive", meta:"Eskridge · Huntsville · 9,381 views", note:"The investigation that defined the channel's shape: a named researcher, real work, and a record that stops short.", caseId:"eskridge" },
+  { date:"IN PRODUCTION", title:"Every Prediction Landed Beside the Target: John Keel at Point Pleasant", meta:"Investigators Who Got Too Close · Episode 1", note:"Keel went to Point Pleasant to investigate the phenomenon — and the phenomenon started investigating him. Outline complete; in production now.", caseId:"keel" }
+];
+
+var grid = document.getElementById('case-grid');
+var emptyNote = document.getElementById('empty-note');
+var dossierSlot = document.getElementById('dossier-slot');
+var statusLabel = { covered:'Covered', progress:'In production', open:'Not yet covered' };
+
+function cardHTML(c){
+  return '<button class="case-card" data-case="'+c.id+'" aria-label="Open case file: '+c.name+'">'
+    + '<span class="file-no">'+c.fileNo+'</span>'
+    + '<h3>'+c.name+'</h3>'
+    + '<p>'+c.summary+'</p>'
+    + '<span class="case-meta"><span class="chip">'+c.date+'</span><span class="chip">'+c.type+'</span>'
+    + '<span class="status status-'+c.status+'">'+statusLabel[c.status]+'</span></span>'
+    + '</button>';
+}
+
+function renderCases(){
+  var q = document.getElementById('q').value.trim().toLowerCase();
+  var dec = document.getElementById('f-decade').value;
+  var typ = document.getElementById('f-type').value;
+  var st  = document.getElementById('f-status').value;
+  var list = CASES.filter(function(c){
+    if(dec && c.decade !== dec) return false;
+    if(typ && c.type !== typ) return false;
+    if(st && c.status !== st) return false;
+    if(q){
+      var hay = (c.name+' '+c.place+' '+c.type+' '+c.summary+' '+c.date).toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  grid.innerHTML = list.map(cardHTML).join('');
+  emptyNote.hidden = list.length > 0;
+  var btns = grid.querySelectorAll('[data-case]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click', function(){ openCase(this.getAttribute('data-case'), true); });
+  }
+}
+
+function listHTML(items){
+  return '<ul>' + items.map(function(t){ return '<li>'+t+'</li>'; }).join('') + '</ul>';
+}
+
+function openCase(id, scroll){
+  var c = null;
+  for(var i=0;i<CASES.length;i++){ if(CASES[i].id===id) c = CASES[i]; }
+  if(!c) return;
+  var watch = '';
+  if(c.episode){
+    watch = '<div class="watch-row">'
+      + '<a class="btn btn-primary" href="https://www.youtube.com/@johnseestruth33" target="_blank" rel="noopener">Watch on YouTube</a>'
+      + '<a class="btn btn-ghost" href="https://rumble.com/user/Johnseestruth33" target="_blank" rel="noopener">Watch on Rumble</a>'
+      + '</div>'
+      + '<p class="sources" style="margin-top:10px"><b>Episode:</b> '+c.episode+'</p>';
+  }
+  dossierSlot.innerHTML =
+    '<article class="dossier" aria-label="Case file: '+c.name+'">'
+    + '<button class="back-btn" id="dossier-back">← All case files</button>'
+    + '<div><span class="mono" style="font-size:.78rem;color:var(--ink-2)">'+c.fileNo+'</span></div>'
+    + '<h3>'+c.name+'</h3>'
+    + '<p class="where">'+c.date+' · '+c.place+' · '+c.type+'</p>'
+    + '<p style="color:var(--ink-2);max-width:72ch;margin:0">'+c.summary+'</p>'
+    + '<div class="dossier-grid">'
+    +   '<div class="dcol"><h4><span class="dot dot-doc"></span>Documented</h4>'+listHTML(c.documented)+'</div>'
+    +   '<div class="dcol"><h4><span class="dot dot-claim"></span>Claimed</h4>'+listHTML(c.claimed)+'</div>'
+    +   '<div class="dcol"><h4><span class="dot dot-off"></span>Official explanation</h4><p style="margin:0 0 8px;color:var(--ink-2);font-size:.93rem">'+c.official+'</p><p style="margin:0;color:var(--ink-2);font-size:.93rem"><b style="color:var(--ink)">Pushback:</b> '+c.pushback+'</p></div>'
+    + '</div>'
+    + '<div class="angle"><h4>The pattern it belongs to</h4><p>'+c.angle+'</p></div>'
+    + '<p class="sources"><b>Sources:</b> '+c.sources+'</p>'
+    + watch
+    + '</article>';
+  document.getElementById('dossier-back').addEventListener('click', function(){
+    dossierSlot.innerHTML = '';
+    document.getElementById('cases').scrollIntoView({behavior:'smooth'});
+  });
+  if(scroll){ dossierSlot.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+
+function renderEpisodes(){
+  var el = document.getElementById('ep-list');
+  el.innerHTML = EPISODES.map(function(e){
+    return '<article class="ep">'
+      + '<div class="date">'+e.date+'</div>'
+      + '<div><h3>'+e.title+'</h3><p class="mono" style="font-size:.8rem;margin-bottom:6px">'+e.meta+'</p><p>'+e.note+'</p></div>'
+      + '<div class="ep-links">'
+      +   '<a href="https://www.youtube.com/@johnseestruth33" target="_blank" rel="noopener">YouTube ↗</a>'
+      +   '<a href="https://rumble.com/user/Johnseestruth33" target="_blank" rel="noopener">Rumble ↗</a>'
+      +   '<a href="#cases" data-open-case="'+e.caseId+'">Case file →</a>'
+      + '</div></article>';
+  }).join('');
+}
+
+document.getElementById('q').addEventListener('input', renderCases);
+document.getElementById('f-decade').addEventListener('change', renderCases);
+document.getElementById('f-type').addEventListener('change', renderCases);
+document.getElementById('f-status').addEventListener('change', renderCases);
+
+document.addEventListener('click', function(ev){
+  var t = ev.target.closest ? ev.target.closest('[data-open-case]') : null;
+  if(t){ openCase(t.getAttribute('data-open-case'), true); }
+});
+
+renderCases();
+renderEpisodes();
+</script>
+</body>
+</html>
